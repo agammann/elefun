@@ -128,7 +128,15 @@ const publish = async ({ github, context, core }) => {
   if (!changelog.includes(heading))
     throw new Error("Changelog has no release section.");
   const notes = changelog.split(heading)[1].split("\n## ")[0].trim();
-  const body = notes + "\n\nDownload the Windows x64 ZIP to play, extract the whole folder and open Elefun.exe or Play.cmd. No installer, account or internet connection is required. The matching source ZIP includes the C11 code, build instructions and release manifest. Compare SHA256SUMS before extraction.\n\n[Controls, build, upgrade and troubleshooting](https://github.com/" + owner + "/" + repo + "/blob/" + tag + "/README.md).";
+  const body = [
+    "## Play on Windows 10 or 11 x64",
+    `Download \`elefun_${version}_windows-x64.zip\`, compare its SHA-256 with \`SHA256SUMS\`, then extract the whole ZIP. Open **Elefun.exe** or **Play.cmd** in \`Elefun-${version}\`. The source ZIP is for developers.`,
+    "Press **Enter** to start. After the countdown, move the net over a falling butterfly and scoop. Hold the scoop button to repeat.",
+    "- **Player 1** moves with the mouse or **WASD** and scoops with **left click** or **Space**.\n- **Player 2** moves with the **arrow keys** and scoops with **Ctrl**.\n- **P** pauses or resumes, **R** restarts, **Esc** returns to the lobby and **M** toggles sound.",
+    "No installer, account or internet connection is required.",
+    notes,
+    `[Controls, build, upgrade and troubleshooting](https://github.com/${owner}/${repo}/blob/${tag}/README.md).`,
+  ].join("\n\n");
   await requireCurrentHead();
   if (!release) {
     release = (
