@@ -16,6 +16,18 @@ Elefun 1.0.2 runs offline on **Windows 10 or 11 x64**. No account, installer, ga
 4. Start with **SOLO**, **Most butterflies**, and **Gentle**. Click **LET THEM FLY** or press **Enter**.
 5. After the three second countdown, move your net and scoop butterflies as they fall. Press **Enter** on the results screen to play again.
 
+**First game · Mouse scoop**
+
+```text
+       falling butterfly
+                *
+                v
+(   )  ---->  ( * )  ---->  +1
+ move net    left-click    catch
+```
+
+Move the mouse inside the meadow to guide the rim under a falling butterfly. The net follows the pointer, so watch the rim. Left-click as the butterfly enters it, or hold the left button to keep scooping.
+
 To verify your download, get `SHA256SUMS` from the same release. In PowerShell, run `Get-FileHash .\elefun_1.0.2_windows-x64.zip -Algorithm SHA256` and compare the full hash with the Windows ZIP line in `SHA256SUMS` before extracting it. The release also includes an individual `.sha256` file for each ZIP.
 
 This is a Windows desktop game. It does not run in GitHub or a browser. The executable is not a macOS, Linux, phone or Windows ARM build.
