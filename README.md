@@ -18,13 +18,7 @@ Elefun 1.0.2 runs offline on **Windows 10 or 11 x64**. No account, installer, ga
 
 **First game · Mouse scoop**
 
-```text
-       falling butterfly
-                *
-                v
-(   )  ---->  ( * )  ---->  +1
- move net    left-click    catch
-```
+![Start at the rim, move right under the falling butterfly, then left-click as it enters the rim.](docs/first-scoop.svg)
 
 Move the mouse inside the meadow to guide the rim under a falling butterfly. The net follows the pointer, so watch the rim. Left-click as the butterfly enters it, or hold the left button to keep scooping.
 

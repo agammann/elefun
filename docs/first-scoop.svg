@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 210" role="img" aria-labelledby="title desc">
+  <title id="title">First mouse scoop</title>
+  <desc id="desc">Start with the pointer in the rim on the left. In this example move right until the rim is under the butterfly. Left-click as it falls into the rim.</desc>
+  <rect width="660" height="210" rx="16" fill="#eff9ed"/>
+  <g fill="#15354a" font-family="sans-serif" font-size="18" text-anchor="middle">
+    <text x="119" y="34">1 · Start at the rim</text>
+    <text x="323" y="34">2 · Move right</text>
+    <text x="533" y="34">3 · Left-click at entry</text>
+    <text x="119" y="189">Pointer tip</text>
+    <text x="533" y="189">Wait for the rim</text>
+  </g>
+  <g fill="none" stroke="#126449" stroke-width="5">
+    <ellipse cx="119" cy="121" rx="48" ry="24"/>
+    <ellipse cx="533" cy="121" rx="48" ry="24"/>
+  </g>
+  <path fill="#15354a" d="M119 121l5 41 10-12 15-3Z"/>
+  <path fill="none" stroke="#24538a" stroke-width="5" d="M190 121H449m-17-15 17 15-17 15"/>
+  <path fill="none" stroke="#903f18" stroke-width="4" d="M533 76v32m-10-10 10 10 10-10"/>
+  <path fill="#ffb543" stroke="#903f18" stroke-width="2" d="M533 62l-17-10v20zM533 62l17-10v20z"/>
+</svg>
