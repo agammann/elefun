@@ -39,7 +39,12 @@ int main(void) {
     for(int i=0;i<30;i++) {
         game_step(&g,1.0f/120,&scoop);
     }
-    assert(g.nets[0].score==1);
+    assert(g.nets[0].score==1&&g.nets[0].flash_points==1);
+    // The flash shows the latest pickup delta and persists between catches.
+    g.next=9;
+    for(int i=1;i<9;i++){g.butterflies[i].state=GROUND;g.butterflies[i].x=g.nets[0].x;g.butterflies[i].y=FLOOR_Y;}
+    game_step(&g,1.0f/120,&scoop);assert(g.nets[0].score==9&&g.nets[0].flash_points==8);valid(&g);
+    game_step(&g,1.0f/120,&none);assert(g.nets[0].flash>0&&g.nets[0].flash_points==8);
     // A golden catch ends the golden rule immediately, regardless of other scores.
     game_start(&g);g.phase=PLAYING;g.rule=1;g.next=1;g.launch_in=10;
     g.butterflies[g.golden_index].golden=0;g.golden_index=0;g.butterflies[0].golden=1;
@@ -51,6 +56,7 @@ int main(void) {
     g.nets[1]=g.nets[0];g.nets[0].y=g.nets[1].y=FLOOR_Y;
     for(int i=0;i<2;i++){g.butterflies[i].state=GROUND;g.butterflies[i].x=255;g.butterflies[i].y=FLOOR_Y;}
     scoop.scoop[1]=1;game_step(&g,1.0f/120,&scoop);assert(g.nets[0].score==1&&g.nets[1].score==1&&game_winner(&g)==-1);valid(&g);
+    assert(g.nets[0].flash_points==1&&g.nets[1].flash_points==1);
     // A completely idle game still releases every butterfly and finishes.
     game_init(&g,12);game_start(&g);for(int t=0;t<8500&&g.phase!=FINISHED;t++)game_step(&g,1.0f/120,&none);
     assert(g.phase==FINISHED&&game_count(&g,GROUND)==31);valid(&g);

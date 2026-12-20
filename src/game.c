@@ -69,6 +69,7 @@ void game_step(Game *g,float dt,const Input *in) {
         n->x=clamp(n->x,92,748); n->y=clamp(n->y,180,FLOOR_Y);
         if(scoop && n->cooldown<=0) {n->swing=0.28f;n->cooldown=0.43f;}
     }
+    int previous[2]={g->nets[0].score,g->nets[1].score};
     // Each butterfly chooses the closest active net, avoiding fixed player priority.
     for(int j=0;j<BUTTERFLY_COUNT;j++) {
         Butterfly *b=&g->butterflies[j]; if((b->state!=AIR && b->state!=GROUND) || (b->state==AIR && (b->age<0.55f || b->vy<0))) continue;
@@ -79,9 +80,13 @@ void game_step(Game *g,float dt,const Input *in) {
             if(dist<closest) {closest=dist;winner=i;}
             else if(winner>=0 && fabsf(dist-closest)<0.00001f && (j%2)==i) winner=i;
         }
-        if(winner>=0) { b->state=CAUGHT;b->owner=winner;g->nets[winner].score++;g->nets[winner].flash=0.45f;g->sound_events|=1;
+        if(winner>=0) { b->state=CAUGHT;b->owner=winner;g->nets[winner].score++;g->sound_events|=1;
             if(b->golden) g->golden_owner=winner;
         }
+    }
+    for(int i=0;i<game_net_count(g);i++) {
+        Net *n=&g->nets[i];
+        if(n->score>previous[i]) {n->flash_points=n->score-previous[i];n->flash=0.45f;}
     }
     if(g->next==BUTTERFLY_COUNT && !game_count(g,AIR)) g->settle_time+=dt; else g->settle_time=0;
     if(game_count(g,CAUGHT)==BUTTERFLY_COUNT || g->settle_time>=8 || g->elapsed>=65 || (g->rule && g->golden_owner>=0)) {g->phase=FINISHED;g->sound_events|=4;}

@@ -7,7 +7,7 @@
 typedef enum { LOBBY, COUNTDOWN, PLAYING, PAUSED, FINISHED } Phase;
 typedef enum { WAITING, AIR, GROUND, CAUGHT } ButterflyState;
 typedef struct { float x,y,vx,vy,age,flutter; ButterflyState state; int owner,color,golden; } Butterfly;
-typedef struct { float x,y,swing,cooldown,flash; int score; } Net;
+typedef struct { float x,y,swing,cooldown,flash; int score,flash_points; } Net;
 typedef struct { float dx[2],dy[2],mouse_x,mouse_y; int scoop[2],mouse; } Input;
 typedef struct {
     Phase phase,before_pause;

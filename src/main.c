@@ -111,7 +111,10 @@ static void net(int id) {
     ring(x,y,rx,ry,5,c);ring(x,y,rx-5,ry-4,1,WHITE);
     if(n->swing>0) {line(x-rx-8,y-8,x-rx-15,y-14,2,c);line(x+rx+8,y-8,x+rx+15,y-14,2,c);}
     roundbox(x-22,y-42,44,20,8,c);label(x-22,y-42,44,20,id==0?"P1":game.mode==1?"CPU":"P2",0,WHITE,DT_CENTER);
-    if(n->flash>0) label(x-22,y-79+(n->flash/0.45f)*12,44,32,"+1",3,c,DT_CENTER);
+    if(n->flash>0) {
+        char points[16];snprintf(points,sizeof(points),"+%d",n->flash_points);
+        label(x-36,y-79+(n->flash/0.45f)*12,72,32,points,3,c,DT_CENTER);
+    }
 }
 static void button(int id,int x,int y,int w,int h,const char *text,int active) {
     COLORREF c=active?C(239,193,102):hover==id?C(74,109,93):C(51,85,75);
