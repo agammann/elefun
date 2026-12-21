@@ -2,6 +2,8 @@
 
 Catch 31 butterflies in a meadow with a friendly blue elephant. Play solo, race the computer, or share the same PC with a friend.
 
+**[Try the scoop score calculator](https://project-demos.alx21.chatgpt.site/elefun/)** · [Demo source](https://github.com/agammann/elefun/blob/main/docs/try-it.html)
+
 Missed a butterfly? It’s still worth **one point** on the ground. [See where to place the net](docs/first-scoop.svg), then click to scoop.
 
 Elefun 1.0.2 runs offline on **Windows 10 or 11 x64**. No account, installer, game engine or downloaded artwork is required.

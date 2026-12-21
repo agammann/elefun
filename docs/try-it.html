@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Elefun · Scoop score calculator</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; font-variant-numeric: tabular-nums }
+h1,h2,p { margin: 0 }
+button,input,select { font: inherit; color: inherit }
+button,select { cursor: pointer }
+button { background: none; border: 0; font-weight: 650 }
+a { color: inherit; text-underline-offset: 4px }
+header { display: flex; align-items: center; justify-content: space-between }
+header a { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; text-decoration: none; min-height: 44px }
+header a:hover { text-decoration: underline }
+body { background: #f4f3eb; color: #123d36 }
+:focus-visible, input:focus-visible + span { outline: 3px solid #ad4611; outline-offset: 4px }
+header,main,footer { width: min(970px, 91%); margin: auto }
+header { height: 80px; border-bottom: 1px solid #c7d1c7 }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 25px; letter-spacing: -.045em }
+.intro { margin: 49px 0 29px }
+h1 { font: 500 clamp(36px,5.1vw,62px)/1.07 Georgia,serif; letter-spacing: -.055em; margin-bottom: 14px }
+.intro p { font-size: 18px; color: #435e55 }
+.paper { display: grid; grid-template-columns: 1.7fr 1fr; background: #fffefa; border-radius: 18px; box-shadow: 0 12px 40px #123d3610,0 1px 4px #123d3620 }
+.sheet { padding: 32px 36px; min-width: 0 }
+.heading, .buttons, .balance, footer { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+h2 { font-size: 22px; letter-spacing: -.04em }
+button { border: 1px solid #b3c5bb; border-radius: 8px; padding: 10px 16px; min-height: 44px; font-size: 15px }
+button:hover:enabled { background: #e8f1eb }
+#reset { border: 0; text-decoration: underline; text-underline-offset: 4px; padding-right: 4px }
+#add { background: #09674e; color: white; border: 0 }
+#add:hover:enabled { background: #074c3b }
+button:disabled { opacity: .5; cursor: default }
+table { width: 100%; border-collapse: collapse; margin: 21px 0 25px; text-align: right }
+th { font-size: 14px; font-weight: 600; color: #4a665b }
+th,td { padding: 14px 0; border-bottom: 1px solid #dce3d9 }
+thead th { padding: 0 0 11px; border-bottom: 1px solid #9aafa4 }
+th:first-child { text-align: left }
+th:nth-child(2) { text-align: center }
+td,tbody th,.math,.balance b { font: 600 19px/1.4 ui-monospace,'Courier New',monospace }
+tbody th { font-size: 16px }
+td:last-child { font-size: 22px; font-weight: bold }
+td:nth-child(3) { color: #08684e }
+.counts { display: flex; justify-content: center; gap: 4px }
+label { position: relative }
+label:focus-within { z-index: 1 }
+input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+label span { display: grid; place-items: center; width: 47px; height: 44px; background: #f1f3ec; border-radius: 6px; font-size: 17px }
+label:hover span { background: #d6e9df }
+input:checked + span { background: #09674e; color: white; box-shadow: inset 0 -4px #064937 }
+input:disabled { cursor: default }
+input:disabled + span { color: #748177; text-decoration: line-through; background: #f1f1ed }
+#note { margin-top: 24px; padding-top: 18px; border-top: 1px dashed #a1b4a8; color: #466155 }
+.summary { display: flex; flex-direction: column; justify-content: center; background: #103f37; color: #fffef2; border-radius: 0 18px 18px 0; padding: 31px 32px }
+.summary h2 { font-size: 15px; font-weight: 550; letter-spacing: .08em; text-transform: uppercase; text-align: center }
+.dial { width: min(100%,224px); aspect-ratio: 1; margin: 22px auto; display: grid; place-items: center }
+.dial svg,.dial div { grid-area: 1/1 }
+.dial svg { display: block; width: 100% }
+.dial div { text-align: center; color: #d6eee1; font-size: 16px }
+#total { display: block; font-size: 72px; font-weight: 550; letter-spacing: -.06em; line-height: 1.08; color: #fffef2 }
+.math { color: #b3f5bd; text-align: center; overflow-wrap: anywhere; margin-bottom: 22px }
+.balance { border-top: 1px solid #51736b; padding-top: 16px; font-weight: 500 }
+.balance b { font-size: 22px }
+footer { flex-wrap: wrap; margin: 27px auto; color: #4c645a; font-size: 14px }
+footer a { font-weight: 650 }
+@media (max-width: 860px) {
+  header,main,footer { max-width: 590px }
+  header { height: 61px }
+  .intro { margin: 23px 0 20px }
+  .intro p { font-size: 16px }
+  .paper { display: flex; flex-direction: column }
+  .sheet { padding: 14px 17px 19px }
+  .summary { order: -1; border-radius: 18px 18px 0 0; padding: 18px; display: grid; grid-template-columns: 36% 1fr; gap: 4px 7%; align-items: center }
+  .dial { grid-column: 1; grid-row: 1/4; margin: 0; max-width: 144px }
+  .dial div { font-size: 14px }
+  #total { font-size: 39px }
+  .summary h2,.math { font-size: 14px; text-align: left }
+  .math { font-size: 17px; margin: 0 }
+  .balance { padding-top: 6px }
+  table { margin: 13px 0 18px }
+  th,td { padding: 10px 0 }
+  label span { width: clamp(35px,10.5vw,46px) }
+  #note { margin-top: 17px; padding-top: 14px }
+  footer { margin: 20px auto }
+}
+@media (max-width: 370px) {
+  .sheet { padding-inline: 10px }
+  .summary { padding: 13px; gap: 5px 12px }
+  #total { font-size: 30px }
+  button { padding-inline: 10px }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#09674e"/><path d="M8 8v16m5-16v16m5-16v16m5-16v16M5 21l22-10" stroke="#d2fac8" stroke-width="2"/></svg>Elefun</div>
+  <a href="https://github.com/agammann/elefun"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>GitHub</a>
+</header>
+<main>
+  <div class="intro">
+    <h1>Scoop score calculator</h1>
+    <p>Each catch earns one point, even on the ground. Choose a catch count for each scoop.</p>
+  </div>
+  <div class="paper">
+    <section class="sheet">
+      <div class="heading"><h2>Simulated scoops</h2><button id="reset">Reset</button></div>
+      <table aria-label="Per-scoop score and running total">
+        <thead><tr><th>Scoop</th><th>Catches</th><th>Points</th><th>Total</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="buttons">
+        <button id="add">Add scoop</button>
+        <button id="remove">Remove last</button>
+      </div>
+      <p id="note"></p>
+    </section>
+    <section class="summary" aria-live="polite" aria-atomic="true" aria-label="Round totals">
+      <h2>Round score</h2>
+      <div class="dial">
+        <svg id="ticks" viewBox="0 0 200 200" aria-hidden="true"></svg>
+        <div><b id="total"></b>of 31</div>
+      </div>
+      <p class="math" id="sum"></p>
+      <div class="balance">Uncaught <b id="left"></b></div>
+    </section>
+  </div>
+</main>
+<footer>
+  <span>Local solo calculation using the 0, 1 and 8 catch cases. No timing or golden rule.</span>
+  <a href="https://github.com/agammann/elefun/blob/254fb2a003343dd93ce04ca5c30216d4e81798cc/tests/test_game.c#L35-L47">Scoring test</a>
+</footer>
+<script>
+const byId = id => document.getElementById(id);
+const rows = byId('rows');
+const capacity = 31;
+let counts;
+
+// Every mark represents one of the 31 possible points.
+const ticks = Array.from({length: capacity}, (_, index) => {
+  const tick = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  tick.setAttribute('d', 'M100 5V17');
+  tick.setAttribute('transform', 'rotate(' + index * 360 / capacity + ' 100 100)');
+  tick.setAttribute('stroke-width', 9);
+  byId('ticks').append(tick);
+  return tick;
+});
+
+function appendRow(catches) {
+  const index = counts.length;
+  counts.push(catches);
+  const row = rows.insertRow();
+  const number = document.createElement('th');
+  number.scope = 'row';
+  number.textContent = String(index + 1).padStart(2,'0');
+  row.append(number);
+  const group = document.createElement('div');
+  group.className = 'counts';
+  row.insertCell().append(group);
+  for (const value of [0, 1, 8]) {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'scoop' + index;
+    input.value = value;
+    input.checked = catches === value;
+    input.setAttribute('aria-label', 'Scoop ' + (index + 1) + ', ' + value + (value === 1 ? ' catch' : ' catches'));
+    input.onchange = () => { counts[index] = value; update(); };
+    const caption = document.createElement('span');
+    caption.textContent = value;
+    label.append(input, caption);
+    group.append(label);
+  }
+  row.insertCell();
+  row.insertCell();
+}
+
+function update() {
+  const total = counts.reduce((a,b) => a + b, 0);
+  const left = capacity - total;
+  let score = 0;
+  counts.forEach((count, i) => {
+    const row = rows.rows[i];
+    score += count;
+    row.cells[2].textContent = '+' + count;
+    row.cells[3].textContent = score;
+    for (const input of row.querySelectorAll('input')) {
+      input.disabled = Number(input.value) > left + count;
+    }
+  });
+  ticks.forEach((tick,i) => tick.setAttribute('stroke', i < total ? '#aff3b9' : '#41695f'));
+  byId('total').textContent = total;
+  byId('left').textContent = left;
+  byId('sum').textContent = counts.join(' + ') + ' =\u00a0' + total;
+  byId('remove').disabled = counts.length === 1;
+  byId('add').disabled = !left;
+  byId('note').textContent = !left ? 'All 31 are counted. Lower a count to make room for another scoop.'
+    : left < 8 ? 'A round has 31 catches available. Crossed-out choices would exceed that limit.'
+    : counts.length === 2 && counts[0] === 1 && counts[1] === 8
+      ? 'The test starts with one ground pickup. Eight more in a single scoop bring the score to nine.'
+      : 'Eight catches in one scoop add eight points. A scoop with zero catches leaves the score unchanged.';
+}
+
+function reset() {
+  counts = [];
+  rows.replaceChildren();
+  appendRow(1);
+  appendRow(8);
+  update();
+}
+byId('add').onclick = () => {
+  appendRow(0);
+  update();
+  rows.lastElementChild.querySelector(':checked').focus();
+};
+byId('remove').onclick = () => {
+  counts.pop();
+  rows.deleteRow(-1);
+  update();
+  if (counts.length === 1) byId('add').focus();
+};
+byId('reset').onclick = reset;
+reset();
+</script>
+</body>
+</html>
