@@ -2,6 +2,8 @@
 
 Catch 31 butterflies in a meadow with a friendly blue elephant. Play solo, race the computer, or share the same PC with a friend.
 
+Missed a butterfly? It’s still worth **one point** on the ground. [See where to place the net](docs/first-scoop.svg), then click to scoop.
+
 Elefun 1.0.2 runs offline on **Windows 10 or 11 x64**. No account, installer, game engine or downloaded artwork is required.
 
 **[Download the Windows game](https://github.com/agammann/elefun/releases/download/v1.0.2/elefun_1.0.2_windows-x64.zip)** · **[Release and checksums](https://github.com/agammann/elefun/releases/tag/v1.0.2)** · **[Matching C source](https://github.com/agammann/elefun/releases/download/v1.0.2/elefun_1.0.2_source.zip)**
