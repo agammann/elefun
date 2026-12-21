@@ -5,4 +5,4 @@ if not exist "build\Elefun.exe" (
   pause
   exit /b 1
 )
-start "Elefun 1.0.2" "%~dp0build\Elefun.exe"
+start "Elefun" "%~dp0build\Elefun.exe"

@@ -1,5 +1,9 @@
 # Verification
 
+## December 21, 2026 portable simulation for 1.0.3
+
+The C11 suite passed on Linux with GCC 14.2.0 and warnings treated as errors. It completed 360 rounds with 9,589 catches. A separate check confirmed that eight simultaneous catches raised the score from 1 to 9 and set the net’s flash value to 8.
+
 ## November 17, 2026 notice correction for 1.0.2
 
 The source and Windows packages for 1.0.1 contained the project's MIT license and omitted the pinned compiler runtime notices. Inspection of the actual linked executable found defined MinGW runtime symbols. The matching compiler driver also links MinGW startup objects, runtime libraries and LLVM builtins. The pinned MinGW runtime notice requires accompanying copyright, license conditions and disclaimers when distributing linked runtime code in binary form.

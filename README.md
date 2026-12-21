@@ -6,17 +6,17 @@ Catch 31 butterflies in a meadow with a friendly blue elephant. Play solo, race 
 
 Missed a butterfly? It’s still worth **one point** on the ground. [See where to place the net](docs/first-scoop.svg), then click to scoop.
 
-Elefun 1.0.2 runs offline on **Windows 10 or 11 x64**. No account, installer, game engine or downloaded artwork is required.
+Elefun 1.0.3 runs offline on **Windows 10 or 11 x64**. No account, installer, game engine or downloaded artwork is required.
 
-**[Download the Windows game](https://github.com/agammann/elefun/releases/download/v1.0.2/elefun_1.0.2_windows-x64.zip)** · **[Release and checksums](https://github.com/agammann/elefun/releases/tag/v1.0.2)** · **[Matching C source](https://github.com/agammann/elefun/releases/download/v1.0.2/elefun_1.0.2_source.zip)**
+**[Download the Windows game](https://github.com/agammann/elefun/releases/download/v1.0.3/elefun_1.0.3_windows-x64.zip)** · **[Release and checksums](https://github.com/agammann/elefun/releases/tag/v1.0.3)** · **[Matching C source](https://github.com/agammann/elefun/releases/download/v1.0.3/elefun_1.0.3_source.zip)**
 
 ![Elefun lobby with a blue elephant, a green net, and game settings](preview.png)
 
 ## Start playing
 
-1. Download `elefun_1.0.2_windows-x64.zip` from the release above. The source ZIP is for developers.
-2. Right click the ZIP, choose **Extract All**, and open its `Elefun-1.0.2` folder. Keep the files together.
-3. Double click **Elefun.exe** or **Play.cmd**. The window title and executable file properties show version 1.0.2.
+1. Download `elefun_1.0.3_windows-x64.zip` from the release above. The source ZIP is for developers.
+2. Right click the ZIP, choose **Extract All**, and open its `Elefun-1.0.3` folder. Keep the files together.
+3. Double click **Elefun.exe** or **Play.cmd**. The window title and executable file properties show version 1.0.3.
 4. Start with **SOLO**, **Most butterflies**, and **Gentle**. Click **LET THEM FLY** or press **Enter**.
 5. After the three second countdown, move your net and scoop butterflies as they fall. Press **Enter** on the results screen to play again.
 
@@ -26,9 +26,9 @@ Elefun 1.0.2 runs offline on **Windows 10 or 11 x64**. No account, installer, ga
 
 Move the mouse inside the meadow to guide the rim under a falling butterfly. The net follows the pointer, so watch the rim. Left-click as the butterfly enters it, or hold the left button to keep scooping.
 
-In v1.0.2, the net flashes `+1` even when you catch several butterflies at once. The score still counts every catch. A build from `main` shows the full gain, such as `+8` for eight butterflies.
+Each net shows the full point gain for butterflies caught together in one scoop. If you have 1 point and catch eight at once, the net flashes `+8` and your score rises to 9.
 
-To verify your download, get `SHA256SUMS` from the same release. In PowerShell, run `Get-FileHash .\elefun_1.0.2_windows-x64.zip -Algorithm SHA256` and compare the full hash with the Windows ZIP line in `SHA256SUMS` before extracting it. The release also includes an individual `.sha256` file for each ZIP.
+To verify your download, get `SHA256SUMS` from the same release. In PowerShell, run `Get-FileHash .\elefun_1.0.3_windows-x64.zip -Algorithm SHA256` and compare the full hash with the Windows ZIP line in `SHA256SUMS` before extracting it. The release also includes an individual `.sha256` file for each ZIP.
 
 This is a Windows desktop game. It does not run in GitHub or a browser. The executable is not a macOS, Linux, phone or Windows ARM build.
 

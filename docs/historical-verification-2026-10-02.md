@@ -1,6 +1,6 @@
 # Verification
 
-For commands to reproduce these checks, see the [build and test guide](BUILD.md). For downloads and controls, see the [README](README.md).
+For commands to reproduce these checks, see the [build and test guide](../BUILD.md). For downloads and controls, see the [README](../README.md).
 
 Rebuilt and checked on Windows x64 on October 2, 2026 with Clang 23.1.2 from LLVM MinGW 20260922, C11, optimization, and all enabled compiler warnings treated as errors. The simulation, native message-handler checks, renderer fixtures, and executable imports below were rerun for this build.
 

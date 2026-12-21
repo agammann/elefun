@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3
+
+- Show the full point gain on each net when it catches several butterflies at once.
+- Link to an illustrated scoop guide and a score calculator in the README. Include launch steps and controls in the release notes.
+
 ## 1.0.2
 
 - Carry the pinned LLVM and MinGW-w64 redistribution notices in both source and Windows ZIPs, with exact-byte checks in the paired-package consumer.

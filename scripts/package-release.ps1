@@ -36,7 +36,7 @@ $metadata = [ordered]@{ name = 'elefun'; version = $version; commit = $commit; t
 $json = ($metadata | ConvertTo-Json -Depth 5) + "`n"
 $utf8 = New-Object Text.UTF8Encoding($false)
 Copy-Item -LiteralPath $game -Destination (Join-Path $windowsRoot 'Elefun.exe')
-foreach ($name in @('README.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'CHANGELOG.md', 'VERIFIED.md', 'preview.png', 'gameplay.png')) { Copy-Item -LiteralPath $name -Destination $windowsRoot }
+foreach ($name in @('README.md', 'BUILD.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'CHANGELOG.md', 'VERIFIED.md', 'preview.png', 'gameplay.png')) { Copy-Item -LiteralPath $name -Destination $windowsRoot }
 Copy-Item -LiteralPath docs -Destination $windowsRoot -Recurse
 Copy-Item -LiteralPath third-party -Destination $windowsRoot -Recurse
 [IO.File]::WriteAllText((Join-Path $windowsRoot 'RELEASE.json'), $json, $utf8)
