@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Elefun · Scoop score calculator</title>
+<title>Elefun · Butterfly meadow</title>
 <style>
 * { box-sizing: border-box }
 body { margin: 0; font: 16px/1.5 system-ui, sans-serif; font-variant-numeric: tabular-nums }
@@ -93,6 +93,11 @@ footer a { font-weight: 650 }
   #total { font-size: 30px }
   button { padding-inline: 10px }
 }
+.play-card { background:#fffefa; padding:22px; border-radius:18px; margin-bottom:24px; box-shadow:0 1px 4px #123d3620 }
+.play-card p { margin:12px 0 }
+.play-stats { display:flex; flex-wrap:wrap; gap:10px 22px; margin:12px 0 }
+#play-field { width:100%; height:auto; display:block; background:#e8f5e8; border-radius:12px; touch-action:none; cursor:crosshair }
+.reference-heading { margin-bottom:12px }
 </style>
 </head>
 <body>
@@ -102,9 +107,19 @@ footer a { font-weight: 650 }
 </header>
 <main>
   <div class="intro">
-    <h1>Scoop score calculator</h1>
-    <p>Each catch earns one point, even on the ground. Choose a catch count for each scoop.</p>
+    <h1>Catch butterflies</h1>
+    <p>Play a timed browser round, or explore the original scoring calculator below.</p>
   </div>
+  <section class="play-card" aria-labelledby="play-heading">
+ <div class="heading"><h2 id="play-heading">Race in the meadow</h2><button id="play-start">Start round</button></div>
+ <p>Move your net with your mouse, touch or arrow keys. Click the meadow or press Space to scoop. Butterflies in the air and on the ground are worth one point each.</p>
+ <div class="play-stats" id="play-stats" aria-live="off"><span>You <b id="play-you">0</b></span><span>Computer <b id="play-cpu">0</b></span><span>Time <b id="play-time">65</b>s</span><span>Uncaught <b id="play-left">31</b></span></div>
+ <canvas id="play-field" width="840" height="600" tabindex="0" aria-label="Butterfly meadow. Arrow keys move your net, Space catches butterflies."></canvas>
+ <p id="play-status" role="status">Ready to play.</p>
+ <div class="buttons"><button id="play-scoop" disabled>Scoop</button><button id="play-pause" disabled>Pause</button></div>
+</section>
+
+<h2 class="reference-heading">Scoring reference</h2>
   <div class="paper">
     <section class="sheet">
       <div class="heading"><h2>Simulated scoops</h2><button id="reset">Reset</button></div>
@@ -130,7 +145,7 @@ footer a { font-weight: 650 }
   </div>
 </main>
 <footer>
-  <span>Local solo calculation using the 0, 1 and 8 catch cases. No timing or golden rule.</span>
+  <span>Playable browser adaptation of the Windows round; standard scoring only. The reference calculator retains the original score examples.</span>
   <a href="https://github.com/agammann/elefun/blob/254fb2a003343dd93ce04ca5c30216d4e81798cc/tests/test_game.c#L35-L47">Scoring test</a>
 </footer>
 <script>
@@ -225,5 +240,69 @@ byId('remove').onclick = () => {
 byId('reset').onclick = reset;
 reset();
 </script>
+<script>
+(() => {
+ const field=document.getElementById('play-field'), c=field.getContext('2d');
+ const $=id=>document.getElementById('play-'+id), n=31, floor=530, keys=new Set();
+ const colors=['#e8943b','#c75fa4','#7c66c8','#2d9da5'];
+ let phase='ready', t=0, launch=.25, next=0, settled=0, last=0, frameId=0, target=null, nets=[], butterflies=[];
+ function fresh(){
+   t=0; launch=.25; next=0; settled=0; target=null; keys.clear();
+   nets=[{x:255,y:490,score:0,swing:0,cool:0},{x:620,y:460,score:0,swing:0,cool:0}];
+   butterflies=Array.from({length:n},(_,i)=>({state:'waiting',color:i%4}));
+ }
+ const clamp=(v,lo,hi)=>Math.max(lo,Math.min(v,hi));
+ function move(net,x,y,speed,dt){const dx=x-net.x,dy=y-net.y,d=Math.hypot(dx,dy);if(d>.1){const step=Math.min(d,speed*dt); net.x+=dx/d*step;net.y+=dy/d*step;}}
+ function scoop(net){if(net.cool<=0&&phase==='playing'){net.swing=.28;net.cool=.43;}}
+ function step(dt){
+   t+=dt; launch-=dt;
+   if(next<n&&launch<=0){const b=butterflies[next++];Object.assign(b,{state:'air',x:420,y:367,vx:(Math.random()-.5)*290,vy:-225-Math.random()*60,flutter:Math.random()*Math.PI*2,age:0});launch=.62+Math.random()*.35;}
+   for(const b of butterflies)if(b.state==='air'){
+     b.age+=dt;b.vx+=Math.sin(t*1.7+b.flutter)*16*dt;b.vy=Math.min(72,b.vy+106*dt);b.x+=b.vx*dt;b.y+=b.vy*dt;
+     if(b.x<95||b.x>745){b.x=clamp(b.x,95,745);b.vx=(b.x===95?1:-1)*Math.abs(b.vx)*.75;}
+     if(b.y<150){b.y=150;b.vy=Math.max(0,b.vy);}
+     if(b.y>=floor){b.y=floor;b.state='ground';b.vx=b.vy=0;}
+   }
+   for(const net of nets){net.swing=Math.max(0,net.swing-dt);net.cool=Math.max(0,net.cool-dt);}
+   const [you,cpu]=nets, dx=Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')),dy=Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp'));
+   if(dx||dy){target=null;const d=Math.hypot(dx,dy);you.x+=dx/d*410*dt;you.y+=dy/d*410*dt;}
+   else if(target)move(you,target.x,target.y,680,dt);
+   if(keys.has(' '))scoop(you);
+   const eligible=butterflies.filter(b=>b.state==='ground'||(b.state==='air'&&b.vy>=0));
+   const cost=b=>Math.hypot(b.x-cpu.x,b.y-cpu.y)+(b.state==='ground'?75:0);
+   const best=eligible.reduce((a,b)=>!a||cost(b)<cost(a)?b:a,null);
+   if(best){move(cpu,best.x+best.vx*.12,best.y,240,dt);if(Math.hypot(cpu.x-best.x,cpu.y-best.y)<42)scoop(cpu);}
+   for(const net of nets){net.x=clamp(net.x,92,748);net.y=clamp(net.y,180,floor);}
+   butterflies.forEach((b,j)=>{
+     if(b.state!=='ground'&&(b.state!=='air'||b.age<.55||b.vy<0))return;
+     let winner=-1,closest=1; nets.forEach((net,i)=>{if(!net.swing)return;const d=((b.x-net.x)/49)**2+((b.y-net.y)/34)**2;if(d<closest||winner>=0&&Math.abs(d-closest)<.00001&&j%2===i){closest=d;winner=i;}});
+     if(winner>=0){b.state='caught';nets[winner].score++;}
+   });
+   if(next===n&&!butterflies.some(b=>b.state==='air'))settled+=dt;else settled=0;
+   if(t>=65||settled>=8||nets[0].score+nets[1].score===n){phase='finished';keys.clear();const [a,b]=nets.map(x=>x.score);$('status').textContent=a===b?'Round complete: tie!':a>b?'Round complete: you win!':'Round complete: computer wins.';sync();}
+ }
+ function ellipse(x,y,rx,ry,fill){c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fillStyle=fill;c.fill();}
+ function draw(){
+   c.fillStyle='#e8f5e8';c.fillRect(0,0,840,600);c.fillStyle='#b9dfaf';c.fillRect(0,550,840,50);
+   ellipse(420,402,60,38,'#77aebe');ellipse(420,365,39,34,'#77aebe');ellipse(393,370,23,27,'#a1cbd5');ellipse(447,370,23,27,'#a1cbd5');ellipse(420,339,11,30,'#77aebe');ellipse(409,361,3,3,'#123d36');ellipse(431,361,3,3,'#123d36');
+   for(const b of butterflies)if(b.state==='air'||b.state==='ground'){
+     const wings=b.state==='ground'?1:.55+.45*Math.abs(Math.sin(t*17+b.flutter));ellipse(b.x-7*wings,b.y,9*wings,8,colors[b.color]);ellipse(b.x+7*wings,b.y,9*wings,8,colors[b.color]);ellipse(b.x,b.y,2,7,'#36514b');
+   }
+   nets.forEach((net,i)=>{c.beginPath();c.ellipse(net.x,net.y,49,34,0,0,Math.PI*2);c.fillStyle=i?'#a95f2420':'#09674e25';c.fill();c.lineWidth=net.swing?8:3;c.strokeStyle=i?'#a95f24':'#09674e';c.stroke();c.beginPath();c.moveTo(net.x,net.y+34);c.lineTo(net.x+24,net.y+62);c.stroke();c.font='bold 15px system-ui';c.fillStyle=i?'#713e13':'#09674e';c.fillText(i?'CPU':'YOU',net.x-15,net.y-42);});
+ }
+ function sync(){const [a,b]=nets.map(x=>x.score);$('you').textContent=a;$('cpu').textContent=b;$('time').textContent=Math.max(0,Math.ceil(65-t));$('left').textContent=n-a-b;$('scoop').disabled=phase!=='playing';$('pause').disabled=!['playing','paused'].includes(phase);$('pause').textContent=phase==='paused'?'Resume':'Pause';$('start').textContent=phase==='ready'?'Start round':'Restart round';}
+ function tick(now){if(phase!=='playing')return;const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;if(dt)step(dt);draw();sync();if(phase==='playing')frameId=requestAnimationFrame(tick);}
+ function play(){cancelAnimationFrame(frameId);fresh();phase='playing';$('status').textContent='Catch butterflies before time runs out.';sync();draw();field.focus();last=performance.now();frameId=requestAnimationFrame(tick);}
+ function pause(){if(phase==='playing'){phase='paused';keys.clear();cancelAnimationFrame(frameId);$('status').textContent='Paused.';}else if(phase==='paused'){phase='playing';$('status').textContent='Round resumed.';last=performance.now();frameId=requestAnimationFrame(tick);}sync();}
+ function point(e){const r=field.getBoundingClientRect();target={x:(e.clientX-r.left)*840/r.width,y:(e.clientY-r.top)*600/r.height};}
+ field.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)point(e);});
+ field.addEventListener('pointerdown',e=>{if(phase!=='playing')return;point(e);nets[0].x=clamp(target.x,92,748);nets[0].y=clamp(target.y,180,floor);field.focus();scoop(nets[0]);});
+ field.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)){e.preventDefault();keys.add(e.key);if(e.key===' ')scoop(nets[0]);}});
+ field.addEventListener('keyup',e=>keys.delete(e.key));field.addEventListener('blur',()=>keys.clear());
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&phase==='playing')pause();});
+ $('start').onclick=play;$('pause').onclick=pause;$('scoop').onclick=()=>scoop(nets[0]);fresh();draw();sync();
+})();
+</script>
+
 </body>
 </html>
