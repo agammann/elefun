@@ -112,7 +112,7 @@ footer a { font-weight: 650 }
   </div>
   <section class="play-card" aria-labelledby="play-heading">
  <div class="heading"><h2 id="play-heading">Race in the meadow</h2><button id="play-start">Start round</button></div>
- <p>Move your net with your mouse, touch or arrow keys. Click the meadow or press Space to scoop. Butterflies in the air and on the ground are worth one point each.</p>
+ <p>Move your net with your mouse, touch or arrow keys. Click the meadow or press Space to scoop. Follow the highlighted butterflies as they launch, then scoop as they descend or land. Each catch is worth one point.</p>
  <div class="play-stats" id="play-stats" aria-live="off"><span>You <b id="play-you">0</b></span><span>Computer <b id="play-cpu">0</b></span><span>Time <b id="play-time">65</b>s</span><span>Uncaught <b id="play-left">31</b></span></div>
  <canvas id="play-field" width="840" height="600" tabindex="0" aria-label="Butterfly meadow. Arrow keys move your net, Space catches butterflies."></canvas>
  <p id="play-status" role="status">Ready to play.</p>
@@ -286,7 +286,11 @@ reset();
    c.fillStyle='#e8f5e8';c.fillRect(0,0,840,600);c.fillStyle='#b9dfaf';c.fillRect(0,550,840,50);
    ellipse(420,402,60,38,'#77aebe');ellipse(420,365,39,34,'#77aebe');ellipse(393,370,23,27,'#a1cbd5');ellipse(447,370,23,27,'#a1cbd5');ellipse(420,339,11,30,'#77aebe');ellipse(409,361,3,3,'#123d36');ellipse(431,361,3,3,'#123d36');
    for(const b of butterflies)if(b.state==='air'||b.state==='ground'){
-     const wings=b.state==='ground'?1:.55+.45*Math.abs(Math.sin(t*17+b.flutter));ellipse(b.x-7*wings,b.y,9*wings,8,colors[b.color]);ellipse(b.x+7*wings,b.y,9*wings,8,colors[b.color]);ellipse(b.x,b.y,2,7,'#36514b');
+     // A high-contrast visual marker helps find the early launches without changing catch geometry.
+     if(t<10){ellipse(b.x,b.y,24,24,'#ffffff');c.lineWidth=3;c.strokeStyle='#173d36';c.stroke();}
+     const wings=b.state==='ground'?1:.55+.45*Math.abs(Math.sin(t*17+b.flutter));
+     for(const side of [-1,1]){ellipse(b.x+side*7*wings,b.y,9*wings,8,colors[b.color]);c.lineWidth=2;c.strokeStyle='#173d36';c.stroke();}
+     ellipse(b.x,b.y,2,7,'#173d36');
    }
    nets.forEach((net,i)=>{c.beginPath();c.ellipse(net.x,net.y,49,34,0,0,Math.PI*2);c.fillStyle=i?'#a95f2420':'#09674e25';c.fill();c.lineWidth=net.swing?8:3;c.strokeStyle=i?'#a95f24':'#09674e';c.stroke();c.beginPath();c.moveTo(net.x,net.y+34);c.lineTo(net.x+24,net.y+62);c.stroke();c.font='bold 15px system-ui';c.fillStyle=i?'#713e13':'#09674e';c.fillText(i?'CPU':'YOU',net.x-15,net.y-42);});
  }

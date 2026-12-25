@@ -38,3 +38,15 @@ test('playable round catches butterflies, conserves points, pauses, finishes and
   assert.equal(score($('you'))+score($('cpu'))+score($('left')),31);
   $('start').onclick();assert.equal(score($('you')),0);assert.equal(score($('cpu')),0);assert.equal(score($('left')),31);
 });
+
+test('early butterflies have a high-contrast halo while point totals and timing remain unchanged',()=>{
+  const {$,frame,shapes}=setup();
+  $('start').onclick();
+  frame(30);
+  assert.ok(shapes.some(p=>p.rx===24&&p.ry===24),'early launch has a halo larger than the butterfly');
+  assert.ok(shapes.some(p=>p.ry===8),'original butterfly geometry remains');
+  assert.equal(score($('left')),31-score($('you'))-score($('cpu')));
+  frame(400);
+  assert.ok(shapes.some(p=>p.ry===8),'round is still showing butterflies');
+  assert.ok(!shapes.some(p=>p.rx===24&&p.ry===24),'early marker disappears after ten seconds');
+});
