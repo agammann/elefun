@@ -4,7 +4,7 @@ Builds and play need no Git. Release preparation uses a clean Git checkout plus 
 
 1. Update `ELEFUN_VERSION` and `ELEFUN_VERSION_NUMBERS` in `src/version.h`, README download paths and the `CHANGELOG.md` section together.
 2. Commit the intended source changes. Do not commit generated executables, reports or ZIPs.
-3. Run `build.ps1 -Compiler "C:\path\to\clang.exe"`, then `scripts\package-release.ps1`.
+3. Run `.\build.ps1 -Compiler "C:\path\to\clang.exe"`, then `.\scripts\package-release.ps1`.
 4. Run the consumer check below in a new output folder. It checks both ZIP hashes, every source Git blob, package identity, executable version, actual native controls/rounds, bad options and the newly extracted source build.
 5. Review rendered results and the physical audio/two-player check in [PLAYTEST.md](PLAYTEST.md). Keep actual observations separate from automated checks.
 
