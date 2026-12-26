@@ -4,9 +4,11 @@ Catch 31 butterflies in a meadow with a friendly blue elephant. Play solo, race 
 
 **[Play the browser game](https://project-demos.alx21.chatgpt.site/elefun/)** · [Demo source](https://github.com/agammann/elefun/blob/main/docs/try-it.html)
 
+Choose **Start round** to race the computer with standard scoring. Move with the mouse, touch or arrow keys. Click the meadow or press **Space** to scoop. The **Simulated scoops** calculator below the game lets you check a score.
+
 Missed a butterfly? It’s still worth **one point** on the ground. [See where to place the net](docs/first-scoop.svg), then click to scoop.
 
-Elefun 1.0.3 runs offline on **Windows 10 or 11 x64**. No account, installer, game engine or downloaded artwork is required.
+Elefun 1.0.3 runs offline on **Windows 10 or 11 x64** and includes local multiplayer and the Golden butterfly rule. No account, installer, game engine or downloaded artwork is required.
 
 **[Download the Windows game](https://github.com/agammann/elefun/releases/download/v1.0.3/elefun_1.0.3_windows-x64.zip)** · **[Release and checksums](https://github.com/agammann/elefun/releases/tag/v1.0.3)** · **[Matching C source](https://github.com/agammann/elefun/releases/download/v1.0.3/elefun_1.0.3_source.zip)**
 
@@ -30,9 +32,9 @@ Each net shows the full point gain for butterflies caught together in one scoop.
 
 To verify your download, get `SHA256SUMS` from the same release. In PowerShell, run `Get-FileHash .\elefun_1.0.3_windows-x64.zip -Algorithm SHA256` and compare the full hash with the Windows ZIP line in `SHA256SUMS` before extracting it. The release also includes an individual `.sha256` file for each ZIP.
 
-This is a Windows desktop game. It does not run in GitHub or a browser. The executable is not a macOS, Linux, phone or Windows ARM build.
-
 ## Controls
+
+These controls apply to the Windows game.
 
 | Player | Move the net | Scoop |
 | :--- | :--- | :--- |
@@ -60,7 +62,7 @@ Switching to another window automatically pauses the game and releases held inpu
 
 ## Rules and modes
 
-Each round releases **31 butterflies**, including one golden butterfly. Every catch is worth **one point**.
+Each round has **31 butterflies**, including one golden butterfly. Every catch is worth **one point**. Catching gold under the Golden butterfly rule can end play before all 31 launch.
 
 | Choice | Goal or effect |
 | :--- | :--- |
