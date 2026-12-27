@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+
+- Play the butterfly meadow in a browser and see early launches more clearly. Windows builds preserve existing checksums.
+
 ## 1.0.3
 
 - Show the full point gain on each net when it catches several butterflies at once.
